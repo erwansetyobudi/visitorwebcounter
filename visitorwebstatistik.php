@@ -1,7 +1,7 @@
 <?php
 /**
  * Visitor Web Counter Statistik
- * 100% Native SVG Charts + Ekspor CSV/Excel (Zero External CDN)
+ * @author Erwan Setyo Budi
  */
 
 defined('INDEX_AUTH') OR die('Direct access not allowed!');
@@ -291,7 +291,7 @@ $palette = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4', '#
 <div class="vwc-container">
     <!-- Filter Tanggal, Filter Bot & Tombol Ekspor -->
     <div class="vwc-filter-bar">
-        <form method="get" action="<?= $_SERVER['PHP_SELF'] ?>" class="vwc-filter-left">
+        <form id="vwcFilterForm" method="get" action="<?= $_SERVER['PHP_SELF'] ?>" class="vwc-filter-left">
             <input type="hidden" name="id" value="<?= $pluginId ?>">
             <input type="hidden" name="mod" value="<?= $pluginMod ?>">
             <div class="vwc-filter-item">
@@ -313,16 +313,16 @@ $palette = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4', '#
             <?php endif; ?>
             <div class="vwc-filter-item">
                 <button type="submit" class="btn btn-primary">Tampilkan</button>
-                <a href="<?= $baseUrl ?>" class="btn btn-default">Reset</a>
+                <button type="button" id="vwcResetBtn" class="btn btn-default">Reset</button>
             </div>
         </form>
 
-        <!-- Tombol Ekspor CSV/Excel (Target _blank agar bypass simbioAJAX) -->
+        <!-- Tombol Ekspor CSV/Excel (notAJAX + target _blank agar bypass simbioAJAX) -->
         <div class="vwc-export-group">
-            <a href="<?= $exportQueryPrefix ?>&export=summary" target="_blank" class="btn btn-success">
+            <a href="<?= $exportQueryPrefix ?>&export=summary" target="_blank" class="btn btn-success notAJAX">
                 <i class="fa fa-file-excel-o"></i> Ekspor Ringkasan (CSV)
             </a>
-            <a href="<?= $exportQueryPrefix ?>&export=raw" target="_blank" class="btn btn-info">
+            <a href="<?= $exportQueryPrefix ?>&export=raw" target="_blank" class="btn btn-info notAJAX">
                 <i class="fa fa-download"></i> Ekspor Log Detail (CSV)
             </a>
         </div>
@@ -600,3 +600,31 @@ $palette = ['#2563eb', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4', '#
         </table>
     </div>
 </div>
+
+<script type="text/javascript">
+(function($) {
+    $(document).ready(function() {
+        // Intercept submit form filter agar dimuat di dalam #mainContent via simbioAJAX
+        $('#vwcFilterForm').on('submit', function(e) {
+            e.preventDefault();
+            var targetUrl = $(this).attr('action') + '?' + $(this).serialize();
+            if ($('#mainContent').length && typeof $('#mainContent').simbioAJAX === 'function') {
+                $('#mainContent').simbioAJAX(targetUrl);
+            } else {
+                window.location.href = targetUrl;
+            }
+        });
+
+        // Tombol Reset via simbioAJAX
+        $('#vwcResetBtn').on('click', function(e) {
+            e.preventDefault();
+            var resetUrl = '<?= $baseUrl ?>';
+            if ($('#mainContent').length && typeof $('#mainContent').simbioAJAX === 'function') {
+                $('#mainContent').simbioAJAX(resetUrl);
+            } else {
+                window.location.href = resetUrl;
+            }
+        });
+    });
+})(jQuery);
+</script>
