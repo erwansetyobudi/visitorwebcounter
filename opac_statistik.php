@@ -1,7 +1,7 @@
 <?php
 /**
  * Halaman Statistik Pengunjung Publik di OPAC (?p=visitorwebcounter)
- * 100% Native SVG Charts - Tanpa CDN Eksternal
+ * @author Erwan Setyo Budi
  */
 
 defined('INDEX_AUTH') OR die('Direct access not allowed!');
