@@ -1,5 +1,3 @@
-Berikut adalah draf lengkap `README.md` dalam format Markdown yang siap langsung Anda salin ke repositori GitHub Anda:
-
 # Visitor Web Counter (GeoIP & Visual Analytics) for SLiMS
 
 Plugin pencatat kunjungan OPAC dan dasbor analitik visual untuk **SLiMS (Senayan Library Management System)** versi 9.4.0 ke atas (Bulian). Plugin ini merekam aktivitas pemustaka di OPAC beserta informasi geografis (negara asal pengunjung), peramban (*browser*), sistem operasi, dan jenis perangkat secara otomatis—**100% menggunakan aset lokal tanpa CDN atau ketergantungan skrip eksternal**.
