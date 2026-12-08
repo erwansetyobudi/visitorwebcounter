@@ -118,7 +118,8 @@ Anda juga dapat menautkan URL tersebut pada menu navigasi atau footer template O
 * Dirilis untuk komunitas pengguna dan pengembang **SLiMS (Senayan Library Management System)**.
 
 ## Tampilan
-<img width="1920" height="3092" alt="image" src="https://github.com/user-attachments/assets/af8075ab-7e6b-4e67-8aeb-c5db975a5095" />
+<img width="1112" height="3179" alt="image" src="https://github.com/user-attachments/assets/f5d6731e-f8e0-423e-b58e-ca38c9c619c1" />
+
 <img width="1353" height="1375" alt="image" src="https://github.com/user-attachments/assets/42f44502-84c2-4812-846a-7e83fbdab8fe" />
 
 
